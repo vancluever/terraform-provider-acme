@@ -1,6 +1,10 @@
-## 3.4.1-pre (Unreleased)
+## 3.5.0 (Unreleased)
 
-Bumped version for dev.
+ENHANCEMENTS:
+
+* `resource/acme_certificate`: The default private key type for certificate
+  generation has now been changed to `EC256`.
+  [#639](https://github.com/vancluever/terraform-provider-acme/pull/639)
 
 ## 3.4.0 (November 25, 2026)
 
