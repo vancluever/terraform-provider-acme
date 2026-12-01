@@ -198,6 +198,7 @@ import (
 	"github.com/go-acme/lego/v5/providers/dns/selfhostdev2"
 	"github.com/go-acme/lego/v5/providers/dns/servercow"
 	"github.com/go-acme/lego/v5/providers/dns/shellrent"
+	"github.com/go-acme/lego/v5/providers/dns/shellrentv3"
 	"github.com/go-acme/lego/v5/providers/dns/simply"
 	"github.com/go-acme/lego/v5/providers/dns/sonic"
 	"github.com/go-acme/lego/v5/providers/dns/spaceship"
@@ -1809,6 +1810,14 @@ var dnsProviderFactory = map[string]dnsProviderFactoryFunc{
 	},
 	"shellrent": func() (challenge.Provider, error) {
 		p, err := shellrent.NewDNSProvider()
+		if err != nil {
+			return nil, err
+		}
+
+		return p, nil
+	},
+	"shellrentv3": func() (challenge.Provider, error) {
+		p, err := shellrentv3.NewDNSProvider()
 		if err != nil {
 			return nil, err
 		}
