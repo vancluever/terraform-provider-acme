@@ -1,5 +1,12 @@
 ## 3.5.0 (Unreleased)
 
+LEGO UPDATE:
+
+[lego](https://github.com/go-acme/lego) has been updated to v5.8.1 See the
+lego [CHANGELOG.md](https://github.com/go-acme/lego/blob/v5.8.1/CHANGELOG.md)
+for more details on additions and changes to DNS providers, and other minor
+changes to the library.
+
 ENHANCEMENTS:
 
 * `resource/acme_certificate`: The default private key type for certificate
