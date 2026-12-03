@@ -1,6 +1,11 @@
-## 3.5.1-pre (Unreleased)
+## 3.5.1 (Unreleased)
 
-Bumped version for dev.
+LEGO UPDATE:
+
+[lego](https://github.com/go-acme/lego) has been updated to v5.8.2 See the
+lego [CHANGELOG.md](https://github.com/go-acme/lego/blob/v5.8.2/CHANGELOG.md)
+for more details on additions and changes to DNS providers, and other minor
+changes to the library.
 
 ## 3.5.0 (December 1, 2026)
 
