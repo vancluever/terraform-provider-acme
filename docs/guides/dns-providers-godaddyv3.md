@@ -8,11 +8,11 @@ provider's API library [lego](https://go-acme.github.io/lego/).  Some
 sections may refer to lego directly - in most cases, these sections
 apply to the Terraform provider as well.
 
-# Go Daddy (v3) DNS Challenge Provider
+# Go Daddy v3 DNS Challenge Provider
 
 The `godaddyv3` DNS challenge provider can be used to perform DNS challenges for
 the [`acme_certificate`][resource-acme-certificate] resource with
-[Go Daddy (v3)](https://godaddy.com).
+[Go Daddy v3](https://godaddy.com).
 
 [resource-acme-certificate]: ../resources/certificate.md
 

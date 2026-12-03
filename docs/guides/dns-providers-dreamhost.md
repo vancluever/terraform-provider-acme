@@ -48,7 +48,7 @@ supplied by supplying the argument with the `_FILE` suffix. See
 
 [acme-certificate-file-arg-example]: ../resources/certificate.md#using-variable-files-for-provider-arguments
 
-* `DREAMHOST_API_KEY` - The API key.
+* `DREAMHOST_API_KEY` - API key.
 
 * `DREAMHOST_HTTP_TIMEOUT` - API request timeout in seconds (Default: 30).
 * `DREAMHOST_POLLING_INTERVAL` - Time between DNS propagation check in seconds (Default: 60).

@@ -8,11 +8,11 @@ provider's API library [lego](https://go-acme.github.io/lego/).  Some
 sections may refer to lego directly - in most cases, these sections
 apply to the Terraform provider as well.
 
-# Selectel DNS Challenge Provider
+# Selectel (DEPRECATED) DNS Challenge Provider
 
 The `selectel` DNS challenge provider can be used to perform DNS challenges for
 the [`acme_certificate`][resource-acme-certificate] resource with
-[Selectel](https://kb.selectel.com/).
+[Selectel (DEPRECATED)](https://kb.selectel.com/).
 
 [resource-acme-certificate]: ../resources/certificate.md
 
