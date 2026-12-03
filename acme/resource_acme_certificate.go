@@ -79,7 +79,7 @@ func resourceACMECertificateV7() *schema.Resource {
 				Type:          schema.TypeString,
 				Optional:      true,
 				ForceNew:      true,
-				Default:       "EC256",
+				Default:       "EC384",
 				ConflictsWith: []string{"certificate_request_pem"},
 				ValidateFunc:  validation.StringInSlice(validKeyTypes(), false),
 			},
