@@ -1,4 +1,4 @@
-## 3.5.1 (Unreleased)
+## 3.6.0 (Unreleased)
 
 LEGO UPDATE:
 
@@ -6,6 +6,13 @@ LEGO UPDATE:
 lego [CHANGELOG.md](https://github.com/go-acme/lego/blob/v5.8.2/CHANGELOG.md)
 for more details on additions and changes to DNS providers, and other minor
 changes to the library.
+
+ENHANCEMENTS:
+
+* `resource/acme_certificate`: The default private key type for certificate
+  generation has now been changed to `EC384`.
+  [#642](https://github.com/vancluever/terraform-provider-acme/pull/642)
+
 
 ## 3.5.0 (December 1, 2026)
 
