@@ -3,7 +3,7 @@
 set -e
 
 GOPATH="$(go env GOPATH)"
-PEBBLE_VERSION="2.9.0"
+PEBBLE_VERSION="2.10.3"
 # config files are relative to script dir
 PEBBLE_CFGFILE="../pebblecfg/basic.json"
 PEBBLE_PIDFILE="/tmp/pebble.pid"
@@ -63,7 +63,7 @@ if [ ! -x "${GOPATH}/bin/pebble" ] || [ ! -x "${GOPATH}/bin/pebble-challtestsrv"
   exit 1
 fi
 
-pebble-challtestsrv -dns01 "${PEBBLE_CHALLTESTSRV_DNS_SERVER}" -http01 "" -tlsalpn01 "" > "${PEBBLE_CHALLTESTSRV_LOGFILE}" 2>&1 &
+pebble-challtestsrv -dnsserver "${PEBBLE_CHALLTESTSRV_DNS_SERVER}" -http01 "" -tlsalpn01 "" > "${PEBBLE_CHALLTESTSRV_LOGFILE}" 2>&1 &
 echo -n $! > "${PEBBLE_CHALLTESTSRV_PIDFILE}"
 # Basic Pebble instance
 pebble -dnsserver "${PEBBLE_CHALLTESTSRV_DNS_SERVER}" -config "${BASIC_CFG}" > "${PEBBLE_LOGFILE}" 2>&1 &

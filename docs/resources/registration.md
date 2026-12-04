@@ -73,6 +73,11 @@ The resource takes the following arguments:
   types. Supported settings: `P256` and `P384`. Default: `P384`.
 * `account_key_rsa_bits` (Optional) - The key length to use for RSA key types.
   Supported settings: `2048`, `3072`, and `4096`. Default: `4096`.
+
+~> ECDSA keys of 256 bits and RSA keys of 2048 bits should now be avoided. If
+you are using these key types, it is recommended that you update to a 384-bit
+key for ECDSA, or at least a 3072-bit key for RSA.
+
 * `email_address` (Optional) - The contact email address for the account.
 
 -> Note that Let's Encrypt no longer sends expiry emails, and only uses this
