@@ -4,6 +4,7 @@ import (
 	"context"
 	"crypto"
 	"crypto/ecdsa"
+	"crypto/mldsa"
 	"crypto/rsa"
 	"crypto/x509"
 	"encoding/base64"
@@ -63,6 +64,28 @@ func TestAccACMECertificate_basic_EC256(t *testing.T) {
 		Steps: []resource.TestStep{
 			{
 				Config: testAccACMECertificateConfigWithKeyType("EC256"),
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestMatchResourceAttr("acme_certificate.certificate", "id", uuidRegexp),
+					resource.TestMatchResourceAttr("acme_certificate.certificate", "certificate_url", certURLRegexp),
+					testAccCheckACMECertificateValid("acme_certificate.certificate", "www", "www2"),
+					testAccCheckACMECertificateIntermediateEqual("acme_certificate.certificate", getPebbleCertificate(mainIntermediateURL)),
+					testAccCheckACMECertificateStatus("acme_certificate.certificate", certificateStatusValid),
+					testAccCheckEnvironNotChanged(wantEnv),
+				),
+			},
+		},
+	})
+}
+
+func TestAccACMECertificate_basic_MLDSA87(t *testing.T) {
+	wantEnv := os.Environ()
+	resource.Test(t, resource.TestCase{
+		ProviderFactories: testAccProviders,
+		ExternalProviders: testAccExternalProviders,
+		CheckDestroy:      testAccCheckACMECertificateStatus("acme_certificate.certificate", certificateStatusRevoked),
+		Steps: []resource.TestStep{
+			{
+				Config: testAccACMECertificateConfigWithKeyType("MLDSA87"),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestMatchResourceAttr("acme_certificate.certificate", "id", uuidRegexp),
 					resource.TestMatchResourceAttr("acme_certificate.certificate", "certificate_url", certURLRegexp),
@@ -1014,6 +1037,8 @@ func testAccCheckACMECertificateValid(n, cn, san string) resource.TestCheckFunc 
 			case *rsa.PrivateKey:
 				privPub = v.Public()
 			case *ecdsa.PrivateKey:
+				privPub = v.Public()
+			case *mldsa.PrivateKey:
 				privPub = v.Public()
 			}
 

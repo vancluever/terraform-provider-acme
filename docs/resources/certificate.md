@@ -106,10 +106,21 @@ be specified. It's recommended you use `dns_challenge` whenever possible).
   domains that this certificate will also be recognized for. Forces a new
   resource when changed.
 * `key_type` - The key type for the certificate's private key. Can be one of:
-  `EC256` and `EC384` (for ECDSA keys of respective length) or `RSA2048`,
-  `RSA3072`, `RSA4096`, and `RSA8192` (for RSA keys of respective length).
-  Required when not specifying a CSR. The default is `RSA2048` (RSA key of 2048
-  bits). Forces a new resource when changed.
+  `MLDSA44`, `MLDSA65`, and `MLDSA87` (for ML-DSA keys), `EC256` and `EC384`
+  (for ECDSA keys), or `RSA2048`, `RSA3072`, `RSA4096`, and `RSA8192` (for RSA
+  keys). Required when not specifying a CSR. The default is `EC384`.
+
+~> `EC256` and `RSA2048` should now be avoided. If you are using these key
+types, it is recommended that you use `EC384` or at least `RSA3072`,
+respectively.
+
+-> The post-quantum (ML-DSA) types are not currently available for use in Let's
+Encrypt, but may be if you use another CA. For more details, see Let's
+Encrypt's [Plans and Recommendations](https://letsencrypt.org/2026/12/03/crypto-algorithms)
+for post-quantum cryptography. They are informally included in the Terraform
+ACME provider due to our use of lego, but will be properly formalized in the
+next major version.
+
 * `certificate_request_pem` - A pre-created certificate request, such as one
   from [`tls_cert_request`][tls-cert-request], or one from an external source,
   in PEM format. Forces a new resource when changed.
