@@ -1,3 +1,7 @@
+## 3.6.1-pre (Unreleased)
+
+Bumped version for dev.
+
 ## 3.6.0 (December 3, 2026)
 
 SECURITY:
