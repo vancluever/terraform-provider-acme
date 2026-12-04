@@ -1,4 +1,4 @@
-## 3.6.0 (Unreleased)
+## 3.6.0 (December 3, 2026)
 
 SECURITY:
 
