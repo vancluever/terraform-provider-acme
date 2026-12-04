@@ -1,18 +1,35 @@
 ## 3.6.0 (Unreleased)
 
+SECURITY:
+
+The default key type for the `acme_certificate` resource has been updated again
+to `EC384`.
+
+Additionally, documentation has been added with regards to the availability of
+the post-quantum cryptographic algorithm ML-DSA within `acme_certificate`,
+which has actually been available since 3.4.0 after its addition to lego.
+
+All users are urged to migrate away from ECDSA keys of 256 bits and RSA keys of
+2048 bits. For more details, see the Let's Encrypt Blog post at
+<https://letsencrypt.org/2026/12/03/crypto-algorithms>. 
+
+**Note at this point in time, Let's Encrypt does not yet support ML-DSA, do not
+enable it if you are using them as a CA.**
+
+See [#642](https://github.com/vancluever/terraform-provider-acme/pull/642) and
+[#643](https://github.com/vancluever/terraform-provider-acme/pull/643) for
+additional details on the updates.
+
+Note that `acme_registration` does not support the same key types as
+`acme_certificate` at this time (including ML-DSA). Version 4.0.0 will correct
+this, ensuring a consistent experience between resources.
+
 LEGO UPDATE:
 
 [lego](https://github.com/go-acme/lego) has been updated to v5.8.2 See the
 lego [CHANGELOG.md](https://github.com/go-acme/lego/blob/v5.8.2/CHANGELOG.md)
 for more details on additions and changes to DNS providers, and other minor
 changes to the library.
-
-ENHANCEMENTS:
-
-* `resource/acme_certificate`: The default private key type for certificate
-  generation has now been changed to `EC384`.
-  [#642](https://github.com/vancluever/terraform-provider-acme/pull/642)
-
 
 ## 3.5.0 (December 1, 2026)
 
