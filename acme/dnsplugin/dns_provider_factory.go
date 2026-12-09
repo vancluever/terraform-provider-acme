@@ -33,12 +33,14 @@ import (
 	"github.com/go-acme/lego/v5/providers/dns/cloudns"
 	"github.com/go-acme/lego/v5/providers/dns/cloudpress"
 	"github.com/go-acme/lego/v5/providers/dns/cloudru"
+	"github.com/go-acme/lego/v5/providers/dns/cloudruevolution"
 	"github.com/go-acme/lego/v5/providers/dns/com35"
 	"github.com/go-acme/lego/v5/providers/dns/comlaude"
 	"github.com/go-acme/lego/v5/providers/dns/connbyte"
 	"github.com/go-acme/lego/v5/providers/dns/conoha"
 	"github.com/go-acme/lego/v5/providers/dns/conohav3"
 	"github.com/go-acme/lego/v5/providers/dns/constellix"
+	"github.com/go-acme/lego/v5/providers/dns/contabo"
 	"github.com/go-acme/lego/v5/providers/dns/corenetworks"
 	"github.com/go-acme/lego/v5/providers/dns/cpanel"
 	"github.com/go-acme/lego/v5/providers/dns/curanet"
@@ -63,6 +65,7 @@ import (
 	"github.com/go-acme/lego/v5/providers/dns/dnsupdate"
 	"github.com/go-acme/lego/v5/providers/dns/dode"
 	"github.com/go-acme/lego/v5/providers/dns/domainchief"
+	"github.com/go-acme/lego/v5/providers/dns/domainmr"
 	"github.com/go-acme/lego/v5/providers/dns/domeneshop"
 	"github.com/go-acme/lego/v5/providers/dns/dondominio"
 	"github.com/go-acme/lego/v5/providers/dns/dreamhost"
@@ -92,6 +95,8 @@ import (
 	"github.com/go-acme/lego/v5/providers/dns/gcloud"
 	"github.com/go-acme/lego/v5/providers/dns/gcore"
 	"github.com/go-acme/lego/v5/providers/dns/gehirn"
+	"github.com/go-acme/lego/v5/providers/dns/ghostingcz"
+	"github.com/go-acme/lego/v5/providers/dns/ghostingrs"
 	"github.com/go-acme/lego/v5/providers/dns/gigahostno"
 	"github.com/go-acme/lego/v5/providers/dns/glesys"
 	"github.com/go-acme/lego/v5/providers/dns/gname"
@@ -140,6 +145,7 @@ import (
 	"github.com/go-acme/lego/v5/providers/dns/metaregistrar"
 	"github.com/go-acme/lego/v5/providers/dns/mijnhost"
 	"github.com/go-acme/lego/v5/providers/dns/mittwald"
+	"github.com/go-acme/lego/v5/providers/dns/muumuu"
 	"github.com/go-acme/lego/v5/providers/dns/myaddr"
 	"github.com/go-acme/lego/v5/providers/dns/mydnsjp"
 	"github.com/go-acme/lego/v5/providers/dns/myra"
@@ -149,6 +155,7 @@ import (
 	"github.com/go-acme/lego/v5/providers/dns/nameocean"
 	"github.com/go-acme/lego/v5/providers/dns/namesilo"
 	"github.com/go-acme/lego/v5/providers/dns/namesurfer"
+	"github.com/go-acme/lego/v5/providers/dns/nanelo"
 	"github.com/go-acme/lego/v5/providers/dns/nearlyfreespeech"
 	"github.com/go-acme/lego/v5/providers/dns/nederhost"
 	"github.com/go-acme/lego/v5/providers/dns/neodigit"
@@ -162,8 +169,10 @@ import (
 	"github.com/go-acme/lego/v5/providers/dns/nicru"
 	"github.com/go-acme/lego/v5/providers/dns/nifcloud"
 	"github.com/go-acme/lego/v5/providers/dns/njalla"
+	"github.com/go-acme/lego/v5/providers/dns/noderings"
 	"github.com/go-acme/lego/v5/providers/dns/nodion"
 	"github.com/go-acme/lego/v5/providers/dns/nordname"
+	"github.com/go-acme/lego/v5/providers/dns/norisnetwork"
 	"github.com/go-acme/lego/v5/providers/dns/ns1"
 	"github.com/go-acme/lego/v5/providers/dns/octenium"
 	"github.com/go-acme/lego/v5/providers/dns/omglol"
@@ -185,7 +194,9 @@ import (
 	"github.com/go-acme/lego/v5/providers/dns/rainyun"
 	"github.com/go-acme/lego/v5/providers/dns/rcodezero"
 	"github.com/go-acme/lego/v5/providers/dns/regfish"
+	"github.com/go-acme/lego/v5/providers/dns/regnames"
 	"github.com/go-acme/lego/v5/providers/dns/regru"
+	"github.com/go-acme/lego/v5/providers/dns/regtons"
 	"github.com/go-acme/lego/v5/providers/dns/rimuhosting"
 	"github.com/go-acme/lego/v5/providers/dns/route53"
 	"github.com/go-acme/lego/v5/providers/dns/safedns"
@@ -200,14 +211,18 @@ import (
 	"github.com/go-acme/lego/v5/providers/dns/shellrent"
 	"github.com/go-acme/lego/v5/providers/dns/shellrentv3"
 	"github.com/go-acme/lego/v5/providers/dns/simply"
+	"github.com/go-acme/lego/v5/providers/dns/siteeu"
 	"github.com/go-acme/lego/v5/providers/dns/sonic"
 	"github.com/go-acme/lego/v5/providers/dns/spaceship"
 	"github.com/go-acme/lego/v5/providers/dns/stackpath"
+	"github.com/go-acme/lego/v5/providers/dns/stationcz"
+	"github.com/go-acme/lego/v5/providers/dns/subreg"
 	"github.com/go-acme/lego/v5/providers/dns/syse"
 	"github.com/go-acme/lego/v5/providers/dns/technitium"
 	"github.com/go-acme/lego/v5/providers/dns/tele3"
 	"github.com/go-acme/lego/v5/providers/dns/tencentcloud"
 	"github.com/go-acme/lego/v5/providers/dns/timewebcloud"
+	"github.com/go-acme/lego/v5/providers/dns/tldsafrica"
 	"github.com/go-acme/lego/v5/providers/dns/todaynic"
 	"github.com/go-acme/lego/v5/providers/dns/totaluptime"
 	"github.com/go-acme/lego/v5/providers/dns/transip"
@@ -496,6 +511,14 @@ var dnsProviderFactory = map[string]dnsProviderFactoryFunc{
 
 		return p, nil
 	},
+	"cloudruevolution": func() (challenge.Provider, error) {
+		p, err := cloudruevolution.NewDNSProvider()
+		if err != nil {
+			return nil, err
+		}
+
+		return p, nil
+	},
 	"com35": func() (challenge.Provider, error) {
 		p, err := com35.NewDNSProvider()
 		if err != nil {
@@ -538,6 +561,14 @@ var dnsProviderFactory = map[string]dnsProviderFactoryFunc{
 	},
 	"constellix": func() (challenge.Provider, error) {
 		p, err := constellix.NewDNSProvider()
+		if err != nil {
+			return nil, err
+		}
+
+		return p, nil
+	},
+	"contabo": func() (challenge.Provider, error) {
+		p, err := contabo.NewDNSProvider()
 		if err != nil {
 			return nil, err
 		}
@@ -730,6 +761,14 @@ var dnsProviderFactory = map[string]dnsProviderFactoryFunc{
 	},
 	"domainchief": func() (challenge.Provider, error) {
 		p, err := domainchief.NewDNSProvider()
+		if err != nil {
+			return nil, err
+		}
+
+		return p, nil
+	},
+	"domainmr": func() (challenge.Provider, error) {
+		p, err := domainmr.NewDNSProvider()
 		if err != nil {
 			return nil, err
 		}
@@ -962,6 +1001,22 @@ var dnsProviderFactory = map[string]dnsProviderFactoryFunc{
 	},
 	"gehirn": func() (challenge.Provider, error) {
 		p, err := gehirn.NewDNSProvider()
+		if err != nil {
+			return nil, err
+		}
+
+		return p, nil
+	},
+	"ghostingcz": func() (challenge.Provider, error) {
+		p, err := ghostingcz.NewDNSProvider()
+		if err != nil {
+			return nil, err
+		}
+
+		return p, nil
+	},
+	"ghostingrs": func() (challenge.Provider, error) {
+		p, err := ghostingrs.NewDNSProvider()
 		if err != nil {
 			return nil, err
 		}
@@ -1352,6 +1407,14 @@ var dnsProviderFactory = map[string]dnsProviderFactoryFunc{
 
 		return p, nil
 	},
+	"muumuu": func() (challenge.Provider, error) {
+		p, err := muumuu.NewDNSProvider()
+		if err != nil {
+			return nil, err
+		}
+
+		return p, nil
+	},
 	"myaddr": func() (challenge.Provider, error) {
 		p, err := myaddr.NewDNSProvider()
 		if err != nil {
@@ -1418,6 +1481,14 @@ var dnsProviderFactory = map[string]dnsProviderFactoryFunc{
 	},
 	"namesurfer": func() (challenge.Provider, error) {
 		p, err := namesurfer.NewDNSProvider()
+		if err != nil {
+			return nil, err
+		}
+
+		return p, nil
+	},
+	"nanelo": func() (challenge.Provider, error) {
+		p, err := nanelo.NewDNSProvider()
 		if err != nil {
 			return nil, err
 		}
@@ -1528,6 +1599,14 @@ var dnsProviderFactory = map[string]dnsProviderFactoryFunc{
 
 		return p, nil
 	},
+	"noderings": func() (challenge.Provider, error) {
+		p, err := noderings.NewDNSProvider()
+		if err != nil {
+			return nil, err
+		}
+
+		return p, nil
+	},
 	"nodion": func() (challenge.Provider, error) {
 		p, err := nodion.NewDNSProvider()
 		if err != nil {
@@ -1538,6 +1617,14 @@ var dnsProviderFactory = map[string]dnsProviderFactoryFunc{
 	},
 	"nordname": func() (challenge.Provider, error) {
 		p, err := nordname.NewDNSProvider()
+		if err != nil {
+			return nil, err
+		}
+
+		return p, nil
+	},
+	"norisnetwork": func() (challenge.Provider, error) {
+		p, err := norisnetwork.NewDNSProvider()
 		if err != nil {
 			return nil, err
 		}
@@ -1712,8 +1799,24 @@ var dnsProviderFactory = map[string]dnsProviderFactoryFunc{
 
 		return p, nil
 	},
+	"regnames": func() (challenge.Provider, error) {
+		p, err := regnames.NewDNSProvider()
+		if err != nil {
+			return nil, err
+		}
+
+		return p, nil
+	},
 	"regru": func() (challenge.Provider, error) {
 		p, err := regru.NewDNSProvider()
+		if err != nil {
+			return nil, err
+		}
+
+		return p, nil
+	},
+	"regtons": func() (challenge.Provider, error) {
+		p, err := regtons.NewDNSProvider()
 		if err != nil {
 			return nil, err
 		}
@@ -1832,6 +1935,14 @@ var dnsProviderFactory = map[string]dnsProviderFactoryFunc{
 
 		return p, nil
 	},
+	"siteeu": func() (challenge.Provider, error) {
+		p, err := siteeu.NewDNSProvider()
+		if err != nil {
+			return nil, err
+		}
+
+		return p, nil
+	},
 	"sonic": func() (challenge.Provider, error) {
 		p, err := sonic.NewDNSProvider()
 		if err != nil {
@@ -1850,6 +1961,22 @@ var dnsProviderFactory = map[string]dnsProviderFactoryFunc{
 	},
 	"stackpath": func() (challenge.Provider, error) {
 		p, err := stackpath.NewDNSProvider()
+		if err != nil {
+			return nil, err
+		}
+
+		return p, nil
+	},
+	"stationcz": func() (challenge.Provider, error) {
+		p, err := stationcz.NewDNSProvider()
+		if err != nil {
+			return nil, err
+		}
+
+		return p, nil
+	},
+	"subreg": func() (challenge.Provider, error) {
+		p, err := subreg.NewDNSProvider()
 		if err != nil {
 			return nil, err
 		}
@@ -1890,6 +2017,14 @@ var dnsProviderFactory = map[string]dnsProviderFactoryFunc{
 	},
 	"timewebcloud": func() (challenge.Provider, error) {
 		p, err := timewebcloud.NewDNSProvider()
+		if err != nil {
+			return nil, err
+		}
+
+		return p, nil
+	},
+	"tldsafrica": func() (challenge.Provider, error) {
+		p, err := tldsafrica.NewDNSProvider()
 		if err != nil {
 			return nil, err
 		}
