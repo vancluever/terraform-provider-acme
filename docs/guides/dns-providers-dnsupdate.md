@@ -12,7 +12,7 @@ apply to the Terraform provider as well.
 
 The `dnsupdate` DNS challenge provider can be used to perform DNS challenges for
 the [`acme_certificate`][resource-acme-certificate] resource with
-[DNS Update (RFC2136)](https://www.rfc-editor.org/rfc/rfc2136.html).
+[DNS Update (RFC2136)](https://www.rfc-editor.org/info/rfc2136/).
 
 [resource-acme-certificate]: ../resources/certificate.md
 
