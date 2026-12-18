@@ -1,3 +1,7 @@
+## 3.8.2-pre (Unreleased)
+
+Bumped version for dev.
+
 ## 3.8.1 (December 18, 2026)
 
 LEGO UPDATE:
